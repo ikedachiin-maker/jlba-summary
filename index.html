@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一般社団法人全国事業協会 - 費用・契約条件まとめ</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', 'Yu Gothic UI', 'Meiryo', sans-serif; background: #0f1117; color: #e0e0e0; }
+
+  .slide {
+    min-height: 100vh;
+    padding: 60px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    border-bottom: 2px solid #2a2d3a;
+  }
+
+  /* Slide 1 - Title */
+  .slide-title {
+    background: linear-gradient(135deg, #1a1f36 0%, #0d1025 100%);
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+  }
+  .slide-title h1 {
+    font-size: 2.8em;
+    color: #fff;
+    margin-bottom: 16px;
+    letter-spacing: 2px;
+  }
+  .slide-title .org-name {
+    font-size: 1.6em;
+    color: #6ec1e4;
+    margin-bottom: 40px;
+    font-weight: 600;
+  }
+  .slide-title .subtitle {
+    font-size: 1.1em;
+    color: #8a8fa8;
+    line-height: 1.8;
+  }
+
+  /* Common slide header */
+  .slide-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 40px;
+  }
+  .slide-number {
+    background: #6ec1e4;
+    color: #0f1117;
+    font-weight: 800;
+    font-size: 1.4em;
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20px;
+    flex-shrink: 0;
+  }
+  .slide-header h2 {
+    font-size: 2em;
+    color: #fff;
+    border-bottom: 3px solid #6ec1e4;
+    padding-bottom: 8px;
+  }
+
+  /* Card grid */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    margin-top: 10px;
+  }
+  .card {
+    background: #1a1f36;
+    border-radius: 16px;
+    padding: 28px;
+    border: 1px solid #2a2d3a;
+    transition: transform 0.2s;
+  }
+  .card:hover { transform: translateY(-2px); border-color: #6ec1e4; }
+  .card h3 {
+    font-size: 1.15em;
+    color: #6ec1e4;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #2a2d3a;
+  }
+  .card .amount {
+    font-size: 1.8em;
+    font-weight: 800;
+    color: #fff;
+    margin: 8px 0;
+  }
+  .card .amount .unit { font-size: 0.5em; color: #8a8fa8; font-weight: 400; }
+  .card .detail { color: #a0a5b8; font-size: 0.92em; line-height: 1.7; margin-top: 8px; }
+  .card ul { list-style: none; padding: 0; }
+  .card ul li {
+    padding: 6px 0;
+    border-bottom: 1px solid #22263a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .card ul li:last-child { border-bottom: none; }
+  .card ul li .label { color: #a0a5b8; font-size: 0.9em; }
+  .card ul li .value { color: #fff; font-weight: 600; font-size: 0.95em; }
+
+  /* Table styles */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 0.92em;
+  }
+  .data-table th {
+    background: #1a1f36;
+    color: #6ec1e4;
+    padding: 14px 16px;
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 2px solid #6ec1e4;
+  }
+  .data-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #22263a;
+    color: #d0d4e0;
+  }
+  .data-table tr:hover td { background: #1a1f36; }
+  .data-table .highlight { color: #fff; font-weight: 700; }
+
+  /* Badge */
+  .badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.78em;
+    font-weight: 600;
+    margin-left: 8px;
+  }
+  .badge-warn { background: #3a2a1a; color: #f0a050; }
+  .badge-info { background: #1a2a3a; color: #6ec1e4; }
+  .badge-ok { background: #1a3a2a; color: #50d090; }
+
+  /* Summary box */
+  .summary-box {
+    background: #1a1f36;
+    border-left: 4px solid #6ec1e4;
+    padding: 20px 28px;
+    border-radius: 0 12px 12px 0;
+    margin-top: 24px;
+  }
+  .summary-box h4 { color: #6ec1e4; margin-bottom: 10px; }
+  .summary-box p { color: #a0a5b8; line-height: 1.7; font-size: 0.95em; }
+
+  /* Total highlight */
+  .total-row td {
+    background: #1a2a3a !important;
+    font-weight: 700;
+    color: #6ec1e4 !important;
+    font-size: 1.05em;
+  }
+
+  /* Note */
+  .note {
+    color: #6a6f82;
+    font-size: 0.82em;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #22263a;
+    line-height: 1.6;
+  }
+
+  /* Page indicator */
+  .page-indicator {
+    position: absolute;
+    bottom: 30px;
+    right: 40px;
+    color: #4a4f62;
+    font-size: 0.85em;
+  }
+
+  @media print {
+    .slide { page-break-after: always; min-height: 100vh; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== SLIDE 1: Title ===== -->
+<div class="slide slide-title">
+  <h1>費用・契約条件 総合ガイド</h1>
+  <div class="org-name">一般社団法人 全国事業協会</div>
+  <div class="subtitle">
+    代理店登録費用 / 商品の最低利用期間 / ランニングコスト / 解約金<br>
+    ※ 2025〜2026年 公開情報に基づく調査結果
+  </div>
+  <div class="page-indicator">1 / 6</div>
+</div>
+
+<!-- ===== SLIDE 2: 代理店登録費用 ===== -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="slide-number">1</div>
+    <h2>代理店登録にかかる費用</h2>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>初期費用（一括）</h3>
+      <table class="data-table">
+        <tr><td class="label">スターターキット</td><td class="highlight" style="text-align:right;">38,060円</td></tr>
+        <tr><td class="label">会員WEBシステム初期登録料</td><td class="highlight" style="text-align:right;">2,200円</td></tr>
+        <tr><td class="label">SIM開通作業料</td><td class="highlight" style="text-align:right;">3,300円</td></tr>
+        <tr><td class="label">SIMカード発行料</td><td class="highlight" style="text-align:right;">433円</td></tr>
+        <tr class="total-row"><td>初期費用 合計（税込）</td><td style="text-align:right;">約 44,000〜47,000円</td></tr>
+      </table>
+      <div class="detail">※ 時期・キャンペーンにより変動の可能性あり</div>
+    </div>
+
+    <div class="card">
+      <h3>毎月のランニングコスト</h3>
+      <table class="data-table">
+        <tr><td class="label">会員WEBシステム月額利用料</td><td class="highlight" style="text-align:right;">4,180円</td></tr>
+        <tr><td class="label">SIM利用料（自身の通信費）</td><td class="highlight" style="text-align:right;">1,760円〜</td></tr>
+        <tr class="total-row"><td>月額合計（税込）</td><td style="text-align:right;">5,940円〜</td></tr>
+      </table>
+      <div class="detail">※ SIM利用料はプランにより異なる（5GB〜120GB）<br>※ システム利用料は代理店活動に必須</div>
+    </div>
+  </div>
+
+  <div class="summary-box">
+    <h4>ポイント</h4>
+    <p>代理店登録には初期費用として約4.4〜4.7万円、月額ランニングコストとして約6,000円〜が必要です。公式サイトでは金額の詳細は非公開で、説明会参加またはアドバイザーへの問い合わせが案内されています。</p>
+  </div>
+
+  <div class="note">出典：各代理店ブログ・口コミ情報に基づく（公式サイトでは金額非公開）。最新の正確な金額は公式説明会でご確認ください。</div>
+  <div class="page-indicator">2 / 6</div>
+</div>
+
+<!-- ===== SLIDE 3: ペンギンモバイル料金プラン ===== -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="slide-number">2</div>
+    <h2>ペンギンモバイル（格安SIM）- 料金・契約条件</h2>
+  </div>
+
+  <h3 style="color:#6ec1e4; margin-bottom:16px;">SIMカード月額料金（税込）</h3>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>データ容量</th>
+        <th>音声付き</th>
+        <th>SMS付き</th>
+        <th>データ専用</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="highlight">5GB</td><td>1,760円</td><td>1,155円</td><td>990円</td></tr>
+      <tr><td class="highlight">24GB</td><td>2,178円</td><td>1,793円</td><td>1,628円</td></tr>
+      <tr><td class="highlight">30GB</td><td>3,278円</td><td>2,893円</td><td>2,728円</td></tr>
+      <tr><td class="highlight">40GB</td><td>4,246円</td><td>3,861円</td><td>3,696円</td></tr>
+      <tr><td class="highlight">120GB</td><td>5,346円</td><td>4,961円</td><td>4,796円</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card-grid" style="margin-top:28px;">
+    <div class="card">
+      <h3>最低利用期間</h3>
+      <ul>
+        <li><span class="label">音声付きプラン</span><span class="value">12ヶ月 <span class="badge badge-warn">自動更新なし</span></span></li>
+        <li><span class="label">SMS付き / データ専用</span><span class="value">なし <span class="badge badge-ok">縛りなし</span></span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>解約金 / 違約金</h3>
+      <ul>
+        <li><span class="label">音声付き（12ヶ月以内解約）</span><span class="value" style="color:#f0a050;">基本料+オプション1ヶ月分</span></li>
+        <li><span class="label">2022年7月以前の契約</span><span class="value" style="color:#f0a050;">6,600円（税込）</span></li>
+        <li><span class="label">SMS付き / データ専用</span><span class="value" style="color:#50d090;">なし</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>初期費用・通話料</h3>
+      <ul>
+        <li><span class="label">SIM発行手数料</span><span class="value">3,733円</span></li>
+        <li><span class="label">通話料</span><span class="value">22円 / 30秒</span></li>
+        <li><span class="label">SMS送信料</span><span class="value">3〜33円 / 通</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="page-indicator">3 / 6</div>
+</div>
+
+<!-- ===== SLIDE 4: ペンギンカケホ & 新世界WIFI ===== -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="slide-number">3</div>
+    <h2>ペンギンカケホ / 新世界WIFI</h2>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>ペンギンカケホ（かけ放題SIM）</h3>
+      <div class="amount">3,278円〜<span class="unit"> /月（税込・代理店価格）</span></div>
+      <ul>
+        <li><span class="label">3GBプラン</span><span class="value">3,278円/月</span></li>
+        <li><span class="label">5GBプラン</span><span class="value">3,740円/月</span></li>
+        <li><span class="label">通話</span><span class="value">国内24時間かけ放題</span></li>
+        <li><span class="label">初期費用</span><span class="value">3,733円</span></li>
+        <li><span class="label">最低利用期間</span><span class="value">12ヶ月 <span class="badge badge-warn">自動更新なし</span></span></li>
+        <li><span class="label">解約金（期間内）</span><span class="value" style="color:#f0a050;">基本料+オプション1ヶ月分</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>新世界WIFI（モバイルWiFi）</h3>
+      <div class="amount">4,400円<span class="unit"> /月（税込）</span></div>
+      <ul>
+        <li><span class="label">データ容量</span><span class="value">100GB/月</span></li>
+        <li><span class="label">初期費用</span><span class="value">3,733円</span></li>
+        <li><span class="label">最低利用期間</span><span class="value">36ヶ月（3年） <span class="badge badge-warn">長期</span></span></li>
+        <li><span class="label">解約金（期間内）</span><span class="value" style="color:#f0a050;">基本料1ヶ月分（4,400円）</span></li>
+        <li><span class="label">端末未返却時</span><span class="value" style="color:#f0a050;">機器損害金 19,800円</span></li>
+        <li><span class="label">自動更新</span><span class="value">なし</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note">※ ペンギンカケホの料金は「代理店価格」であり、一般価格と異なる場合があります。</div>
+  <div class="page-indicator">4 / 6</div>
+</div>
+
+<!-- ===== SLIDE 5: ペンギンひかり / ペンギンでんき / AQUA-DORE ===== -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="slide-number">4</div>
+    <h2>ペンギンひかり / ペンギンでんき / AQUA-DORE</h2>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>ペンギンひかり（光回線）</h3>
+      <ul>
+        <li><span class="label">戸建て（1Gbps）</span><span class="value">5,830円/月</span></li>
+        <li><span class="label">集合住宅（1Gbps）</span><span class="value">4,730円/月</span></li>
+        <li><span class="label">10ギガプラン</span><span class="value">6,930円/月</span></li>
+        <li><span class="label">事務手数料</span><span class="value">3,300円</span></li>
+        <li><span class="label">最低利用期間</span><span class="value" style="color:#8a8fa8;">公式未記載</span></li>
+        <li><span class="label">解約金</span><span class="value" style="color:#8a8fa8;">公式未記載</span></li>
+        <li><span class="label">支払い</span><span class="value">クレジットカードのみ</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>ペンギンでんき（電気）</h3>
+      <ul>
+        <li><span class="label">料金</span><span class="value">大手電力より3%以上安</span></li>
+        <li><span class="label">初期費用</span><span class="value" style="color:#50d090;">なし</span></li>
+        <li><span class="label">1年未満の解約</span><span class="value" style="color:#f0a050;">2,200円（税込）</span></li>
+        <li><span class="label">2年目以降の解約</span><span class="value" style="color:#50d090;">無料</span></li>
+        <li><span class="label">最低利用期間</span><span class="value">実質1年（解約金の観点）</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>AQUA-DORE（ウォーターサーバー）</h3>
+      <div class="detail" style="margin-bottom:12px;">水道水からミネラル水素水を生成。水素水・シリカ水・バナジウム水の3種から選択可能。</div>
+      <ul>
+        <li><span class="label">1種類プラン</span><span class="value">4,378円/月</span></li>
+        <li><span class="label">2種類プラン</span><span class="value">5,478円/月</span></li>
+        <li><span class="label">登録事務手数料</span><span class="value">3,300円</span></li>
+        <li><span class="label">最低利用期間</span><span class="value">2年間 <span class="badge badge-warn">長期</span></span></li>
+        <li><span class="label">3年目以降</span><span class="value">1年毎の自動更新</span></li>
+        <li><span class="label">業者設置（任意）</span><span class="value">8,800円</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note">※ ペンギンひかりの最低利用期間・解約金は公式サイトに明記なし。契約前に必ず確認してください。<br>※ AQUA-DOREの2年以内解約時の解約金は公式に明記されていないため、要問い合わせ。</div>
+  <div class="page-indicator">5 / 6</div>
+</div>
+
+<!-- ===== SLIDE 6: Summary ===== -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="slide-number">5</div>
+    <h2>全製品 まとめ一覧</h2>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>サービス名</th>
+        <th>月額（税込）</th>
+        <th>初期費用</th>
+        <th>最低利用期間</th>
+        <th>解約金</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="highlight">代理店登録</td>
+        <td>システム 4,180円<br>+ SIM利用料</td>
+        <td>約44,000〜47,000円</td>
+        <td>-</td>
+        <td>-</td>
+      </tr>
+      <tr>
+        <td class="highlight">ペンギンモバイル<br><small style="color:#8a8fa8;">（音声付き）</small></td>
+        <td>1,760〜5,346円</td>
+        <td>3,733円</td>
+        <td>12ヶ月</td>
+        <td>基本料+オプション1ヶ月分</td>
+      </tr>
+      <tr>
+        <td class="highlight">ペンギンカケホ</td>
+        <td>3,278〜3,740円</td>
+        <td>3,733円</td>
+        <td>12ヶ月</td>
+        <td>基本料+オプション1ヶ月分</td>
+      </tr>
+      <tr>
+        <td class="highlight">新世界WIFI</td>
+        <td>4,400円</td>
+        <td>3,733円</td>
+        <td style="color:#f0a050;">36ヶ月（3年）</td>
+        <td>4,400円<br><small style="color:#f0a050;">+未返却: 19,800円</small></td>
+      </tr>
+      <tr>
+        <td class="highlight">ペンギンひかり<br><small style="color:#8a8fa8;">（1Gbps）</small></td>
+        <td>戸建 5,830円<br>集合 4,730円</td>
+        <td>3,300円</td>
+        <td style="color:#8a8fa8;">未公開</td>
+        <td style="color:#8a8fa8;">未公開</td>
+      </tr>
+      <tr>
+        <td class="highlight">ペンギンでんき</td>
+        <td>従量課金<br><small style="color:#8a8fa8;">（大手比-3%以上）</small></td>
+        <td style="color:#50d090;">なし</td>
+        <td>実質1年</td>
+        <td>1年未満: 2,200円<br>2年目〜: 無料</td>
+      </tr>
+      <tr>
+        <td class="highlight">AQUA-DORE<br><small style="color:#8a8fa8;">（1種類）</small></td>
+        <td>4,378円</td>
+        <td>3,300円</td>
+        <td style="color:#f0a050;">2年間</td>
+        <td style="color:#8a8fa8;">要問い合わせ</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="summary-box" style="margin-top:32px;">
+    <h4>注意事項</h4>
+    <p>
+      ・代理店登録費用は公式サイトでは非公開。説明会参加またはアドバイザーへの問い合わせが必要です。<br>
+      ・上記金額は2025〜2026年時点の公開情報・口コミに基づくもので、変更されている可能性があります。<br>
+      ・契約前に必ず最新の公式情報および重要事項説明書をご確認ください。<br>
+      ・ペンギンひかりの最低利用期間・解約金は公式サイトに明記がないため、契約前に要確認です。<br>
+      ・問い合わせ先：052-753-3636 / 052-784-6322（平日 10:00〜18:00）
+    </p>
+  </div>
+
+  <div class="note">
+    出典：jlba.club（公式サイト）、各代理店体験ブログ、口コミサイトの公開情報
+  </div>
+  <div class="page-indicator">6 / 6</div>
+</div>
+
+</body>
+</html>
